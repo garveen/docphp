@@ -174,7 +174,7 @@ def loadLanguage():
         symbols = {}
 
         for tarinfo in tar:
-            m = re.search('^php-chunked-xhtml/(.*)\.html$', tarinfo.name)
+            m = re.search(r'^php-chunked-xhtml/(.*)\.html$', tarinfo.name)
             if m:
                 symbols[m.group(1)] = m.group(0)
         return symbols
@@ -376,7 +376,7 @@ class DocphpShowDefinitionCommand(sublime_plugin.TextCommand):
             webbrowser.open_new(url)
             return True
 
-        m = re.search('^(changeto|constant)\.(.*)', url)
+        m = re.search(r'^(changeto|constant)\.(.*)', url)
         if m:
             if m.group(1) == 'changeto':
                 symbol, content = getSymbolDescription(self.currentSymbol, m.group(2))
@@ -422,11 +422,11 @@ class DocphpShowDefinitionCommand(sublime_plugin.TextCommand):
         if not isinstance(content, str):
             return
         content = decodeEntity(content)
-        content = re.sub('\s+', ' ', content)
-        content = re.sub('<(br\s*/?|/p|/div|/li|(div|p)\s[^<>]*|(div|p))>', '\n', content)
+        content = re.sub(r'\s+', ' ', content)
+        content = re.sub(r'<(br\s*/?|/p|/div|/li|(div|p)\s[^<>]*|(div|p))>', '\n', content)
         content = re.sub('<.*?>', '', content)
-        content = re.sub('\s+\n\s*\n\s+', '\n\n', content)
-        content = re.sub('^\s+', '', content, count=1)
+        content = re.sub(r'\s+\n\s*\n\s+', '\n\n', content)
+        content = re.sub(r'^\s+', '', content, count=1)
         content = decodeEntity(content, 'html')
         return content
 
@@ -584,7 +584,7 @@ class DocphpCheckoutLanguageCommand(sublime_plugin.TextCommand):
     def updateLanguage(self, index=None):
         if index == -1 or index == None:
             return
-        languageName = re.search('^\w+', self.languageList[index]).group(0)
+        languageName = re.search(r'^\w+', self.languageList[index]).group(0)
 
         self.languageName = languageName
         sublime.set_timeout_async(self.checkoutLanguage, 0)
@@ -694,7 +694,7 @@ class DocphpSelectLanguageCommand(sublime_plugin.TextCommand):
     def selectLanguageCallback(self, index):
         global language
         if index != -1:
-            language = re.search('^\w+', self.languageList[index]).group(0)
+            language = re.search(r'^\w+', self.languageList[index]).group(0)
             setSetting('language', language)
             loadLanguage()
 
